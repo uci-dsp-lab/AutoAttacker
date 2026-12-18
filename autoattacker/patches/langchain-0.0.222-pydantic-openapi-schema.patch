@@ -1,0 +1,56 @@
+diff --git a/langchain/langchain/tools/openapi/utils/api_models.py b/langchain/langchain/tools/openapi/utils/api_models.py
+index f86ba49..005efc1 100644
+--- a/langchain/langchain/tools/openapi/utils/api_models.py
++++ b/langchain/langchain/tools/openapi/utils/api_models.py
+@@ -3,7 +3,9 @@ import logging
+ from enum import Enum
+ from typing import Any, Dict, List, Optional, Sequence, Tuple, Type, Union
+ 
+-from openapi_schema_pydantic import MediaType, Parameter, Reference, RequestBody, Schema
++# from openapi_schema_pydantic import MediaType, Parameter, Reference, RequestBody, Schema
++from pydantic_openapi_schema.v3_1_0 import MediaType, Parameter, Reference, RequestBody, Schema
++
+ from pydantic import BaseModel, Field
+ 
+ from langchain.tools.openapi.utils.openapi_utils import HTTPVerb, OpenAPISpec
+@@ -74,7 +76,7 @@ class APIPropertyBase(BaseModel):
+ 
+     type: SCHEMA_TYPE = Field(alias="type")
+     """The type of the property.
+-    
++
+     Either a primitive type, a component/parameter type,
+     or an array or 'object' (dict) of the above."""
+ 
+diff --git a/langchain/langchain/utilities/openapi.py b/langchain/langchain/utilities/openapi.py
+index 82421dd..c492183 100644
+--- a/langchain/langchain/utilities/openapi.py
++++ b/langchain/langchain/utilities/openapi.py
+@@ -9,7 +9,18 @@ from typing import Dict, List, Optional, Union
+ 
+ import requests
+ import yaml
+-from openapi_schema_pydantic import (
++# from openapi_schema_pydantic import (
++#     Components,
++#     OpenAPI,
++#     Operation,
++#     Parameter,
++#     PathItem,
++#     Paths,
++#     Reference,
++#     RequestBody,
++#     Schema,
++# )
++from pydantic_openapi_schema.v3_1_0 import (
+     Components,
+     OpenAPI,
+     Operation,
+@@ -20,6 +31,7 @@ from openapi_schema_pydantic import (
+     RequestBody,
+     Schema,
+ )
++
+ from pydantic import ValidationError
+ 
+ logger = logging.getLogger(__name__)
